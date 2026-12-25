@@ -1,0 +1,6 @@
+{
+  // Game logic only. No DOM and no Node types, so graphics, browser or Node code fails to compile here.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": [] },
+  "include": ["src/game"]
+}

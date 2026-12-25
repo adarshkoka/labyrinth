@@ -1,0 +1,22 @@
+{
+  "names": { "first": [], "last": [] },
+  "classes": [
+    {
+      "name": "Knight",
+      "health": null,
+      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+    },
+    {
+      "name": "Cleric",
+      "health": null,
+      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+    },
+    {
+      "name": "Sorcerer",
+      "health": null,
+      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+    }
+  ],
+  "memberTypeWeights": { "PayOverTime": null, "PayOnce": null, "PayFree": null },
+  "traits": []
+}
