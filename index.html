@@ -1,0 +1,32 @@
+<title>Labyrinth Guildmasters</title>
+<meta
+  name="claude:search"
+  content="A single-player strategy game. You run a guild trapped in a huge underground maze: hire knights, clerics and sorcerers, equip them, send parties out, watch the fights play out on their own, and choose what everyone does at each camp. The goal is to recover three strands of thread and escape. Dark, ember-red map with simple placeholder shapes. Similar to a roguelike or auto-battler with guild management."
+/>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=GFS+Didot&display=swap"
+/>
+<link rel="stylesheet" href="/src/web/style.css" />
+<div id="app">
+  <header id="top"></header>
+  <main>
+    <section id="view-map" aria-label="Labyrinth">
+      <div id="map" role="img" aria-label="Top-down model of the labyrinth"></div>
+      <div id="under"></div>
+    </section>
+    <section id="view-panel" aria-live="off"></section>
+  </main>
+  <footer id="bar"></footer>
+</div>
+<div id="sheet" hidden></div>
+<div id="battle" hidden>
+  <div id="battle-title"></div>
+  <div id="stage" role="img" aria-label="The fight"></div>
+  <p id="battle-line" aria-live="off"></p>
+  <div class="row" id="battle-buttons"></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/src/web/main.ts"></script>

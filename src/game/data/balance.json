@@ -1,0 +1,93 @@
+{
+  "maze": {
+    "size": 15,
+    "extraPassages": 0.16
+  },
+  "start": {
+    "gold": 140,
+    "members": 4,
+    "standingWithPatron": 25
+  },
+  "week": 7,
+  "party": {
+    "moves": 4,
+    "max": 20,
+    "soloActions": 2,
+    "groupActions": 1,
+    "spellSlots": 2
+  },
+  "camp": {
+    "tend": 0.32,
+    "maxEdge": 3,
+    "edgeDamage": 10,
+    "enchant": 35,
+    "enchantMatched": 60,
+    "enchantFights": 3,
+    "scoutDamage": 12,
+    "scoutRange": 2
+  },
+  "heal": {
+    "afterFight": 0.06,
+    "quietDay": 0.1,
+    "hall": 0.3
+  },
+  "fall": {
+    "dieOnWin": 0.2,
+    "dieOnLoss": 0.55,
+    "survivorHealth": 0.12
+  },
+  "bonds": {
+    "rivals": -8,
+    "kin": 4
+  },
+  "danger": {
+    "base": 1.05,
+    "depth": 1.45,
+    "perDay": 0.008,
+    "wrath": 0.0025,
+    "sizePower": 1.05,
+    "hostFrom": 8,
+    "maxFoes": 14
+  },
+  "encounter": {
+    "passage": 0.34,
+    "seenPerDay": 0.1
+  },
+  "loot": {
+    "gold": 9,
+    "itemChance": 0.62,
+    "sell": 0.4
+  },
+  "pay": {
+    "wage": [7, 12],
+    "once": [45, 75]
+  },
+  "wrath": {
+    "perDay": 0.35,
+    "perChamber": 0.18,
+    "quietDay": -1.2,
+    "perExtraMember": 1,
+    "calmParty": 5,
+    "strand": 10,
+    "shiftEvery": 20,
+    "afterAssault": 45
+  },
+  "tide": {
+    "hard": 0.65,
+    "soft": 1.3
+  },
+  "standing": {
+    "hostile": -25,
+    "friendly": 0
+  },
+  "promotion": {
+    "fights": [4, 11],
+    "cost": [45, 110],
+    "health": 0.2
+  },
+  "history": {
+    "years": 240,
+    "step": 8,
+    "weeklyChance": 0.4
+  }
+}

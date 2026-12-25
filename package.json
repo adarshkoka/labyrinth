@@ -7,7 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "members": "tsx src/terminal/members.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "balance": "tsx src/terminal/balance.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.game.json && tsc -p tsconfig.json",
     "lint": "oxlint",
@@ -20,6 +22,10 @@
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0"
   }
 }

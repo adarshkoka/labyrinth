@@ -11,6 +11,15 @@ export interface ClassData {
   /** One fixed number per class. null = Adarsh hasn't set it yet. */
   health: number | null;
   titles: Record<MemberType, string[]>;
+  letter?: string;
+  color?: string;
+  /** Starting gear. */
+  weapon?: string;
+  armor?: string;
+  spell?: string | null;
+  /** Fill-in-the-blank description. {name} is the member; other blanks come from `words`. */
+  description?: string;
+  words?: Record<string, string[]>;
 }
 
 export interface TraitData {
@@ -19,6 +28,10 @@ export interface TraitData {
   chance: number | null;
   /** Classes that use their own chance instead. */
   classChance?: Record<string, number>;
+  /** Earned during play, never given to a new member. */
+  earned?: boolean;
+  text?: string;
+  effects?: Record<string, number>;
 }
 
 export interface MemberData {
@@ -118,7 +131,7 @@ export function findDataProblems(data: MemberData): string[] {
  * Graveyard. Once every combination is taken, any full name can be used again.
  */
 export function generateName(
-  names: MemberData["names"],
+  names: { first: string[]; last: string[] },
   takenNames: ReadonlySet<string>,
   random: Random,
 ): { firstName: string; lastName: string } {
@@ -130,14 +143,20 @@ export function generateName(
 }
 
 const traitChance = (trait: TraitData, className: string): number =>
-  trait.classChance?.[className] ?? trait.chance ?? 0;
+  trait.earned ? 0 : (trait.classChance?.[className] ?? trait.chance ?? 0);
 
 /** Rolls each trait on its own. None: roll again. More than 4: keep 4 at random. */
-export function generateTraits(traits: TraitData[], className: string, random: Random): string[] {
+export function generateTraits(
+  traits: TraitData[],
+  className: string,
+  random: Random,
+  /** Extra chance per trait from the member's culture. */
+  culture: Record<string, number> = {},
+): string[] {
   let rolled: string[];
   do {
     rolled = traits
-      .filter((trait) => random.percent(traitChance(trait, className)))
+      .filter((trait) => random.percent(traitChance(trait, className) + (culture[trait.name] ?? 0)))
       .map((trait) => trait.name);
   } while (rolled.length === 0);
   return random.sample(rolled, MAX_TRAITS);
@@ -165,4 +184,13 @@ export function generateMember(
     traits: generateTraits(data.traits, memberClass.name, random),
     health: { current: health, max: health },
   };
+}
+
+/** Fills in a class's description with random words. */
+export function describe(memberClass: ClassData, name: string, random: Random): string {
+  return (memberClass.description ?? "{name}")
+    .replace("{name}", name)
+    .replace(/\{(\w+)\}/g, (_, blank: string) =>
+      random.pick(memberClass.words?.[blank] ?? [blank]),
+    );
 }

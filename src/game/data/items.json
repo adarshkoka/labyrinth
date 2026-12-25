@@ -1,0 +1,241 @@
+{
+  "tiers": [
+    { "name": "Worn", "power": 1, "value": 14 },
+    { "name": "Sound", "power": 1.25, "value": 32 },
+    { "name": "Fine", "power": 1.55, "value": 65 },
+    { "name": "Storied", "power": 1.9, "value": 120 }
+  ],
+  "weapons": [
+    {
+      "id": "sword",
+      "name": "sword",
+      "damage": 10,
+      "hits": 1,
+      "init": 0,
+      "affinity": ["fire", "ice"],
+      "text": "Even and dependable"
+    },
+    {
+      "id": "axe",
+      "name": "axe",
+      "damage": 13,
+      "hits": 1,
+      "init": -3,
+      "affinity": ["storm"],
+      "text": "Heavy but slow"
+    },
+    {
+      "id": "spear",
+      "name": "spear",
+      "damage": 10,
+      "hits": 1,
+      "init": 4,
+      "affinity": ["dark"],
+      "text": "Strikes first"
+    },
+    {
+      "id": "mace",
+      "name": "mace",
+      "damage": 9,
+      "hits": 1,
+      "init": -1,
+      "pierce": 60,
+      "affinity": ["light"],
+      "text": "Ignores most armour"
+    },
+    {
+      "id": "knives",
+      "name": "knives",
+      "damage": 6,
+      "hits": 2,
+      "init": 3,
+      "affinity": ["ice", "dark"],
+      "text": "Two quick cuts"
+    },
+    {
+      "id": "staff",
+      "name": "staff",
+      "damage": 6,
+      "hits": 1,
+      "init": 0,
+      "effects": { "spell": 30 },
+      "affinity": ["fire", "ice", "storm", "dark", "light"],
+      "text": "Spells 30% stronger, holds any enchantment"
+    }
+  ],
+  "armors": [
+    {
+      "id": "robes",
+      "name": "robes",
+      "armor": 1,
+      "effects": { "spell": 12 },
+      "text": "Spells 12% stronger"
+    },
+    {
+      "id": "leather",
+      "name": "leathers",
+      "armor": 2,
+      "effects": { "dodge": 8 },
+      "text": "Dodges 8% of blows"
+    },
+    { "id": "mail", "name": "mail", "armor": 3, "effects": {}, "text": "Solid protection" },
+    {
+      "id": "plate",
+      "name": "plate",
+      "armor": 4,
+      "draw": 2,
+      "effects": { "init": -3 },
+      "text": "Heavy. Draws blows away from others"
+    }
+  ],
+  "baubles": [
+    {
+      "id": "emberward",
+      "name": "Ember ward",
+      "effects": { "ward:fire": 40 },
+      "text": "40% less fire damage taken"
+    },
+    {
+      "id": "rimeward",
+      "name": "Rime ward",
+      "effects": { "ward:ice": 40 },
+      "text": "40% less ice damage taken"
+    },
+    {
+      "id": "stormward",
+      "name": "Storm ward",
+      "effects": { "ward:storm": 40 },
+      "text": "40% less storm damage taken"
+    },
+    {
+      "id": "graveward",
+      "name": "Grave ward",
+      "effects": { "ward:dark": 40 },
+      "text": "40% less dark damage taken"
+    },
+    {
+      "id": "wolftooth",
+      "name": "Wolf tooth",
+      "effects": { "crit": 8 },
+      "text": "8% chance to strike for double"
+    },
+    {
+      "id": "knuckle",
+      "name": "Saint's knuckle",
+      "effects": { "healing": 30 },
+      "text": "Healing given is 30% stronger"
+    },
+    {
+      "id": "gravecoin",
+      "name": "Ferryman's coin",
+      "effects": { "cling": 30 },
+      "text": "Much likelier to survive a fall"
+    },
+    {
+      "id": "whistle",
+      "name": "Captain's whistle",
+      "effects": { "aura": 5 },
+      "text": "The whole party deals 5% more damage"
+    },
+    {
+      "id": "garnet",
+      "name": "Blood garnet",
+      "effects": { "drain": 12 },
+      "text": "Heals for 12% of damage dealt"
+    },
+    {
+      "id": "spool",
+      "name": "Spool of red thread",
+      "effects": { "moves": 1 },
+      "text": "The party moves one chamber further each day"
+    }
+  ],
+  "spellForms": ["tome", "scroll", "stone tablet"],
+  "spells": [
+    {
+      "id": "emberlance",
+      "name": "Ember Lance",
+      "element": "fire",
+      "kind": "bolt",
+      "power": 17,
+      "every": 3,
+      "text": "Burns one enemy"
+    },
+    {
+      "id": "pyre",
+      "name": "Pyre",
+      "element": "fire",
+      "kind": "all",
+      "power": 8,
+      "every": 4,
+      "text": "Burns every enemy"
+    },
+    {
+      "id": "rimegrasp",
+      "name": "Rime Grasp",
+      "element": "ice",
+      "kind": "bolt",
+      "power": 12,
+      "every": 3,
+      "stun": 60,
+      "text": "Chills one enemy, who may lose a turn"
+    },
+    {
+      "id": "whitehush",
+      "name": "White Hush",
+      "element": "ice",
+      "kind": "all",
+      "power": 6,
+      "every": 4,
+      "stun": 15,
+      "text": "Frost over every enemy"
+    },
+    {
+      "id": "thundercall",
+      "name": "Thundercall",
+      "element": "storm",
+      "kind": "scatter",
+      "power": 8,
+      "times": 3,
+      "every": 3,
+      "text": "Three bolts at random enemies"
+    },
+    {
+      "id": "gravetouch",
+      "name": "Grave Touch",
+      "element": "dark",
+      "kind": "bolt",
+      "power": 13,
+      "every": 3,
+      "drain": 60,
+      "text": "Drains one enemy to heal the caster"
+    },
+    {
+      "id": "sunlance",
+      "name": "Sunlance",
+      "element": "light",
+      "kind": "bolt",
+      "power": 16,
+      "every": 3,
+      "text": "Sears one enemy"
+    },
+    {
+      "id": "mending",
+      "name": "Mending",
+      "element": "light",
+      "kind": "heal",
+      "power": 14,
+      "every": 3,
+      "text": "Heals the most wounded ally"
+    },
+    {
+      "id": "dawnward",
+      "name": "Dawnward",
+      "element": "light",
+      "kind": "shield",
+      "power": 6,
+      "every": 5,
+      "text": "Shields the whole party"
+    }
+  ]
+}

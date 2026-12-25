@@ -1,22 +1,267 @@
 {
-  "names": { "first": [], "last": [] },
+  "names": {
+    "first": [
+      "Hrongar",
+      "Alard",
+      "Isolde",
+      "Theron",
+      "Maud",
+      "Leontes",
+      "Brannoc",
+      "Elspeth",
+      "Kyra",
+      "Oswin",
+      "Damaris",
+      "Garrick",
+      "Nerys",
+      "Phaedon",
+      "Rohese",
+      "Tancred",
+      "Ione",
+      "Wulfric",
+      "Melitta",
+      "Corvin",
+      "Agathe",
+      "Lysander",
+      "Berengar",
+      "Sunniva",
+      "Evander",
+      "Hilda",
+      "Orestes",
+      "Petra",
+      "Godric",
+      "Xanthe",
+      "Emeric",
+      "Thais",
+      "Rurik",
+      "Callista",
+      "Osric",
+      "Dione",
+      "Aldous",
+      "Myrine",
+      "Fulk",
+      "Zosime"
+    ],
+    "last": [
+      "Balgruuf",
+      "Thornwall",
+      "of the Ninth Stair",
+      "Karras",
+      "Blackmere",
+      "Ashgrove",
+      "Doukas",
+      "Ravenscar",
+      "Stonehand",
+      "Vallis",
+      "Lanternborn",
+      "Hollowell",
+      "Kastellan",
+      "Wyndham",
+      "Mavros",
+      "Gravesend",
+      "Orrin",
+      "Pallas",
+      "Coldwater",
+      "Fenwick",
+      "Drakos",
+      "Marrow",
+      "Underhill",
+      "Sforza",
+      "Halloran",
+      "Lykos",
+      "Brandt",
+      "Vane",
+      "Okeanos",
+      "Tallow"
+    ]
+  },
+  "memberTypeWeights": { "PayOverTime": 6, "PayOnce": 3, "PayFree": 1 },
   "classes": [
     {
       "name": "Knight",
-      "health": null,
-      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+      "letter": "K",
+      "color": "#e8d3b0",
+      "health": 60,
+      "weapon": "sword",
+      "armor": "mail",
+      "spell": null,
+      "titles": {
+        "PayOverTime": ["Sellsword", "Bannerman", "Hired Shield"],
+        "PayOnce": ["Freeblade", "Oathsword"],
+        "PayFree": ["Aspirant", "Guildsworn", "Lost Squire"]
+      },
+      "description": "{name} is a Knight who {oath} and wears {crest}.",
+      "words": {
+        "oath": [
+          "swore never to kneel again",
+          "outlived three captains",
+          "guards the last road to a fallen keep",
+          "was struck from every roll of honour",
+          "still answers to a dead queen"
+        ],
+        "crest": [
+          "a cracked white hart",
+          "a crest scraped bare",
+          "a black tower on red",
+          "someone else's colours",
+          "a bull's horn on a cord"
+        ]
+      }
     },
     {
       "name": "Cleric",
-      "health": null,
-      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+      "letter": "C",
+      "color": "#f0a93c",
+      "health": 50,
+      "weapon": "mace",
+      "armor": "mail",
+      "spell": "mending",
+      "titles": {
+        "PayOverTime": ["Almoner", "Hired Confessor", "Lampbearer"],
+        "PayOnce": ["Relic-Seller", "Wandering Friar"],
+        "PayFree": ["Pilgrim", "Penitent"]
+      },
+      "description": "{name} is a Cleric and {devotion} of {god}.",
+      "words": {
+        "devotion": [
+          "Devotee",
+          "Lapsed Brother",
+          "Zealous Servant",
+          "Quiet Keeper",
+          "Last Acolyte",
+          "Sworn Voice"
+        ],
+        "god": [
+          "the Sunlord",
+          "the Lady of Thresholds",
+          "the Drowned Saint",
+          "the Smith Below",
+          "the Mother of Hounds",
+          "the Unlit Star"
+        ]
+      }
     },
     {
       "name": "Sorcerer",
-      "health": null,
-      "titles": { "PayOverTime": [], "PayOnce": [], "PayFree": [] }
+      "letter": "S",
+      "color": "#e2542b",
+      "health": 42,
+      "weapon": "staff",
+      "armor": "robes",
+      "spell": "emberlance",
+      "titles": {
+        "PayOverTime": ["Hedge Mage", "Hired Augur", "Court Conjurer"],
+        "PayOnce": ["Hexmonger", "Pact-Broker"],
+        "PayFree": ["Initiate", "Runaway Apprentice"]
+      },
+      "description": "{name} is a Sorcerer, {manner} student of {art}.",
+      "words": {
+        "manner": [
+          "an expelled",
+          "a tireless",
+          "a frightened",
+          "the only living",
+          "a half-blind",
+          "a smiling"
+        ],
+        "art": [
+          "the burning alphabet",
+          "names written in salt",
+          "the seven false moons",
+          "stone that remembers",
+          "storms kept in jars",
+          "the geometry of corridors"
+        ]
+      }
     }
   ],
-  "memberTypeWeights": { "PayOverTime": null, "PayOnce": null, "PayFree": null },
-  "traits": []
+  "traits": [
+    {
+      "name": "Leader",
+      "chance": 8,
+      "classChance": { "Knight": 15 },
+      "text": "The whole party deals 10% more damage",
+      "effects": { "aura": 10 }
+    },
+    {
+      "name": "Intelligent",
+      "chance": 12,
+      "classChance": { "Sorcerer": 28 },
+      "text": "Spells 25% stronger, and knows one more",
+      "effects": { "spell": 25, "slots": 1 }
+    },
+    {
+      "name": "Brave",
+      "chance": 16,
+      "classChance": { "Knight": 26 },
+      "text": "30% more damage below half health",
+      "effects": { "lowDmg": 30 }
+    },
+    { "name": "Strong", "chance": 14, "text": "15% more weapon damage", "effects": { "dmg": 15 } },
+    { "name": "Hardy", "chance": 14, "text": "20% more health", "effects": { "hp": 20 } },
+    {
+      "name": "Quick",
+      "chance": 12,
+      "text": "Acts early and dodges 8% of blows",
+      "effects": { "init": 4, "dodge": 8 }
+    },
+    {
+      "name": "Devout",
+      "chance": 10,
+      "classChance": { "Cleric": 34 },
+      "text": "Healing they give is 30% stronger",
+      "effects": { "healing": 30 }
+    },
+    {
+      "name": "Wrathful",
+      "chance": 10,
+      "text": "25% more damage, but takes 12% more",
+      "effects": { "dmg": 25, "taken": 12 }
+    },
+    {
+      "name": "Craven",
+      "chance": 8,
+      "text": "12% less damage, but good at not dying",
+      "effects": { "dmg": -12, "cling": 30 }
+    },
+    {
+      "name": "Greedy",
+      "chance": 10,
+      "text": "Finds 20% more gold, costs 30% more",
+      "effects": { "gold": 20, "cost": 30 }
+    },
+    {
+      "name": "Loyal",
+      "chance": 9,
+      "text": "Costs 30% less and never deserts",
+      "effects": { "cost": -30 }
+    },
+    {
+      "name": "Lucky",
+      "chance": 7,
+      "text": "12% chance to strike for double",
+      "effects": { "crit": 12 }
+    },
+    {
+      "name": "Pathfinder",
+      "chance": 9,
+      "text": "The party moves one chamber further each day",
+      "effects": { "moves": 1 }
+    },
+    { "name": "Frail", "chance": 9, "text": "15% less health", "effects": { "hp": -15 } },
+    {
+      "name": "Scarred",
+      "chance": 0,
+      "earned": true,
+      "text": "Takes 10% less damage. Earned by surviving a fall",
+      "effects": { "taken": -10 }
+    },
+    {
+      "name": "Beastslayer",
+      "chance": 0,
+      "earned": true,
+      "text": "15% more damage. Earned with 12 kills",
+      "effects": { "dmg": 15 }
+    }
+  ]
 }
